@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 - HEXAAA!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(circle at top, rgba(255,255,255,0.15), transparent 40%),
+        linear-gradient(180deg,#006b3f 0%, #004d2c 100%);
+}
+
+.overlay{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:10;
+    width:90%;
+}
+
+.trophy{
+    font-size:90px;
+    animation:float 3s ease-in-out infinite;
+}
+
+.error{
+    font-size:150px;
+    font-weight:900;
+    color:#ffdf00;
+    text-shadow:
+        0 0 10px rgba(255,223,0,.8),
+        0 0 30px rgba(255,223,0,.5),
+        0 0 60px rgba(255,223,0,.4);
+}
+
+h1{
+    font-size:48px;
+    margin:15px 0;
+}
+
+p{
+    font-size:22px;
+    color:#e9f5ec;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    background:#ffdf00;
+    color:#006b3f;
+    transition:.3s;
+    box-shadow:0 0 25px rgba(255,223,0,.6);
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 40px rgba(255,223,0,.9);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+@media(max-width:768px){
+
+    .error{
+        font-size:90px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+    p{
+        font-size:18px;
+    }
+
+    .trophy{
+        font-size:65px;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="overlay">
+    <div class="trophy">🏆</div>
+
+    <div class="error">404</div>
+
+    <h1>HEXAAA DA COPA DO BRASIL!</h1>
+
+    <p>
+        A página sumiu no meio da comemoração.
+        Enquanto isso, seguimos levantando taça! 🇧🇷⚽🏆
+    </p>
+
+    <a href="/" class="btn">
+        Voltar ao Início
+    </a>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const c = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+resize();
+
+window.addEventListener("resize", resize);
+
+const particles = [];
+
+for(let i = 0; i < 150; i++){
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 4 + 1,
+        speed: Math.random() * 1.5 + 0.5
+    });
+}
+
+function animate(){
+    requestAnimationFrame(animate);
+
+    c.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p => {
+
+        c.beginPath();
+        c.fillStyle = Math.random() > 0.5 ? "#ffdf00" : "#ffffff";
+        c.arc(p.x,p.y,p.r,0,Math.PI*2);
+        c.fill();
+
+        p.y += p.speed;
+
+        if(p.y > canvas.height){
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+animate();
+</script>
+
+</body>
+</html>
