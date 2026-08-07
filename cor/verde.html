@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema Verde</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --bg-light: #f0fdf4;
+            --text-dark: #064e3b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);
+            border-top: 5px solid var(--primary);
+        }
+
+        h1 { margin: 0; font-size: 24px; }
+        h2 { color: var(--primary); margin-top: 0; }
+        p { line-height: 1.6; }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Website Tema Verde</h1>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Bem-vindo ao Espaço Verde</h2>
+            <p>O verde está intimamente ligado à natureza, saúde, equilíbrio e renovação. Visualmente, é uma das cores mais relaxantes para o olho humano e transmite uma sensação de tranquilidade e frescor.</p>
+            <p>Muito utilizado em sites sobre finanças, sustentabilidade, produtos naturais, nutrição e bem-estar.</p>
+            <br>
+            <a href="#" class="btn">Iniciar Jornada</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 - Desenvolvido em Verde.
+    </footer>
+
+</body>
+</html>

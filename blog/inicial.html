@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagina Inicial do Blog</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+header{
+    background:#111827;
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    color:#cbd5e1;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.intro{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+.posts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+}
+
+.post{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    transition:0.2s;
+}
+
+.post:hover{
+    transform:scale(1.02);
+}
+
+.post h2{
+    margin-top:0;
+    font-size:20px;
+    color:#111827;
+}
+
+.post p{
+    font-size:14px;
+    line-height:1.6;
+    color:#4b5563;
+}
+
+.post a{
+    display:inline-block;
+    margin-top:10px;
+    text-decoration:none;
+    color:white;
+    background:#2563eb;
+    padding:8px 14px;
+    border-radius:5px;
+}
+
+.post a:hover{
+    background:#1d4ed8;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    color:white;
+    margin-top:40px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Meu Blog</h1>
+    <p>Conteudos simples sobre tecnologia, vida e aprendizado</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Bem-vindo!</h2>
+        <p>
+            Este e um blog criado do zero para praticar HTML e CSS.
+            Aqui voce encontra artigos sobre diversos assuntos,
+            escritos de forma simples e direta.
+        </p>
+    </div>
+
+    <div class="posts">
+
+        <div class="post">
+            <h2>Aprendendo HTML</h2>
+            <p>Entenda como funciona a estrutura basica de uma pagina web.</p>
+            <a href="/post1">Ler mais</a>
+        </div>
+
+        <div class="post">
+            <h2>CSS na pratica</h2>
+            <p>Veja como estilizar paginas e deixar tudo mais bonito.</p>
+            <a href="/post2">Ler mais</a>
+        </div>
+
+        <div class="post">
+            <h2>JavaScript basico</h2>
+            <p>Aprenda a dar vida as suas paginas web com interatividade.</p>
+            <a href="/post3">Ler mais</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Meu Blog - Todos os direitos reservados
+</footer>
+
+</body>
+</html>

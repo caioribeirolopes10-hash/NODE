@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess Number</title>
+</head>
+<body>
+  <h1>Adivinhe o número</h1>
+
+  <input 
+    type="number" 
+    id="numberInput" 
+    placeholder="Digite um número"
+  />
+
+  <button onclick="sendGuess()">Enviar</button>
+
+  <p id="response"></p>
+
+  <script>
+    async function sendGuess() {
+      const number = document.getElementById("numberInput").value;
+
+      if (number === "") {
+        alert("Digite um número!");
+        return;
+      }
+
+      try {
+        const res = await fetch("/guess", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ guess: Number(number) })
+        });
+
+        const data = await res.json();
+
+        document.getElementById("response").innerText =
+          "Resposta do servidor: " + JSON.stringify(data);
+
+      } catch (error) {
+        document.getElementById("response").innerText =
+          "Erro ao enviar requisição.";
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
